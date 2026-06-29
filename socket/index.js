@@ -2,15 +2,24 @@ const socketIO = require("socket.io");
 const http = require("http");
 const express = require("express");
 const cors = require("cors");
+
+if (process.env.NODE_ENV !== "production") {
+  require("dotenv").config({ path: "./.env" });
+}
+
+const frontendOrigin = process.env.FRONTEND_URL || "http://localhost:5173";
+
 const app = express();
 const server = http.createServer(app);
-const io = socketIO(server);
-
-require("dotenv").config({
-  path: "./.env",
+const io = socketIO(server, {
+  cors: {
+    origin: frontendOrigin,
+    methods: ["GET", "POST"],
+    credentials: true,
+  },
 });
 
-app.use(cors({ origin: "https://multi-vendor-frontend-indol.vercel.app" }));
+app.use(cors({ origin: frontendOrigin, credentials: true }));
 
 app.use(express.json());
 

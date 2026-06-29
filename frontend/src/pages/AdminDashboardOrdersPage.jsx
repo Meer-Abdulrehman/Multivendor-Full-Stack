@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
-import AdminSidebar from "../components/Admin/Layout/AdminSidebar";
-import AdminHeader from "../components/Layout/AdminHeader";
+import AdminSidebar from "../Components/Admin/Layout/AdminSidebar";
+import AdminHeader from "../Components/Layout/AdminHeader";
 import { DataGrid } from "@mui/x-data-grid";
 import { AiOutlineArrowRight } from "react-icons/ai";
 import { getAllOrdersOfAdmin } from "../redux/actions/order";

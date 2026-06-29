@@ -1,8 +1,8 @@
 import React from "react";
-import Header from "../components/Layout/Header";
-import Footer from "../components/Route/Footer";
-import CheckoutSteps from "../components/CheckOut/CheckoutSteps";
-import Payment from "../components/Payment/Payment";
+import Header from "../Components/Layout/Header";
+import Footer from "../Components/Route/Footer";
+import CheckoutSteps from "../Components/CheckOut/CheckoutSteps";
+import Payment from "../Components/Payment/Payment";
 
 const PaymentPage = () => {
   return (

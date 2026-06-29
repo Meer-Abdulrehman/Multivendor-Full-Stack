@@ -1,8 +1,8 @@
 import React from "react";
-import CheckOut from "../components/CheckOut/CheckOut";
-import CheckoutSteps from "../components/CheckOut/CheckoutSteps";
-import Header from "../components/Layout/Header";
-import Footer from "../components/Route/Footer";
+import CheckOut from "../Components/CheckOut/CheckOut";
+import CheckoutSteps from "../Components/CheckOut/CheckoutSteps";
+import Header from "../Components/Layout/Header";
+import Footer from "../Components/Route/Footer";
 
 function CheckoutPage() {
   return (

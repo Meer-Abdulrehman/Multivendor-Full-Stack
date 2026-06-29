@@ -1,7 +1,7 @@
 import React from "react";
-import AdminHeader from "../components/Layout/AdminHeader";
-import AdminSidebar from "../components/Admin/Layout/AdminSidebar";
-import AllSellers from "../components/Admin/AllSellers";
+import AdminHeader from "../Components/Layout/AdminHeader";
+import AdminSidebar from "../Components/Admin/Layout/AdminSidebar";
+import AllSellers from "../Components/Admin/AllSellers";
 
 const AdminDashboardSellerPage = () => {
   return (

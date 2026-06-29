@@ -1,7 +1,7 @@
 import React from "react";
-import DashboardSidebar from "../../components/Shop/Layout/DashboardSidebar";
-import DashboardHeader from "../../components/Shop/Layout/DashboardHeader";
-import AllCoupons from "../../components/Shop/AllCoupons";
+import DashboardSidebar from "../../Components/Shop/Layout/DashboardSidebar";
+import DashboardHeader from "../../Components/Shop/Layout/DashboardHeader";
+import AllCoupons from "../../Components/Shop/AllCoupons";
 function ShopAllCoupouns() {
   return (
     <div>

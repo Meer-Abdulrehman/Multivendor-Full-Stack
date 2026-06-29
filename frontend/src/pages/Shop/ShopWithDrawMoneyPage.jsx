@@ -1,7 +1,7 @@
 import React from "react";
-import DashboardHeader from "../../components/Shop/Layout/DashboardHeader";
-import DashboardSidebar from "../../components/Shop/Layout/DashboardSidebar";
-import WithdrawMoney from "../../components/Shop/WithdrawMoney";
+import DashboardHeader from "../../Components/Shop/Layout/DashboardHeader";
+import DashboardSidebar from "../../Components/Shop/Layout/DashboardSidebar";
+import WithdrawMoney from "../../Components/Shop/WithdrawMoney";
 
 const ShopWithDrawMoneyPage = () => {
   return (

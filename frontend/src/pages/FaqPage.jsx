@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import Header from "../components/Layout/Header";
+import Header from "../Components/Layout/Header";
 import styles from "../styles/styles";
-import Footer from "../components/Route/Footer";
+import Footer from "../Components/Route/Footer";
 const FAQPage = () => {
   return (
     <div>

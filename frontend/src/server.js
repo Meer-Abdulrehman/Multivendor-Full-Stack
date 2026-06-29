@@ -1,3 +1,8 @@
-export const server ="https://multi-vendor-ecommerce-backend-seven.vercel.app/api/v2";
+export const server =
+  import.meta.env.VITE_API_URL || "http://localhost:8000/api/v2";
 
-export const backend_url ="https://multi-vendor-ecommerce-backend-seven.vercel.app/";
+export const backend_url =
+  import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
+
+export const socketUrl =
+  import.meta.env.VITE_SOCKET_URL || "http://localhost:4000";

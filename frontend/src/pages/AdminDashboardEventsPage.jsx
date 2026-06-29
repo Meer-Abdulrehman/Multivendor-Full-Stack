@@ -1,7 +1,7 @@
 import React from "react";
-import AdminHeader from "../components/Layout/AdminHeader";
-import AdminSidebar from "../components/Admin/Layout/AdminSidebar";
-import AllEvents from "../components/Admin/AllEvents.jsx";
+import AdminHeader from "../Components/Layout/AdminHeader";
+import AdminSidebar from "../Components/Admin/Layout/AdminSidebar";
+import AllEvents from "../Components/Admin/AllEvents.jsx";
 
 const AdminDashboardEventsPage = () => {
   return (

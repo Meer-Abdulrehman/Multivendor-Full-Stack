@@ -1,31 +1,21 @@
+require("./config/loadEnv");
+
 const app = require("./app");
-const dbConnection = require("./db/Database");
-const dotenv = require("dotenv");
-//Handling uncaugth Exception
+const dbConnection = require("./db/database");
+
 process.on("uncaughtException", (error) => {
-  console.log(`Error: ${error.message}`);
-  console.log("Shutting Down the Server for handling uncaughtException");
+  console.error(`Uncaught Exception: ${error.message}`);
 });
 
-if (process.env.NODE_ENV !== "PRODUCTION") {
-  dotenv.config();
-}
-
-// CONNECT DB
 dbConnection();
 
-// create server
-const server = app.listen(process.env.PORT, () => {
-  console.log(
-    `Server is running on the Port http://localhost:${process.env.PORT}`
-  );
+const PORT = process.env.PORT || 8000;
+const server = app.listen(PORT, () => {
+  console.log(`Server is running on the Port http://localhost:${PORT}`);
 });
 
-//unhandle Promise rejection
 process.on("unhandledRejection", (error) => {
-  console.log(`Shutting down the server for ${error.message}`);
-  console.log(`Shutting down the server for unhanadled  Promise rejection`);
-  server.close(() => {
-    process.exit(1);
-  });
+  console.error(`Unhandled Promise Rejection: ${error.message}`);
 });
+
+module.exports = server;

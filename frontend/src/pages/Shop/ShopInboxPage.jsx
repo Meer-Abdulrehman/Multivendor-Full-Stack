@@ -1,7 +1,7 @@
 import React from "react";
-import DashboardHeader from "../../components/Shop/Layout/DashboardHeader";
-import DashboardSidebar from "../../components/Shop/Layout/DashboardSidebar.jsx";
-import DashBoardMessages from "../../components/Shop/DashBoardMessages.jsx";
+import DashboardHeader from "../../Components/Shop/Layout/DashboardHeader";
+import DashboardSidebar from "../../Components/Shop/Layout/DashboardSidebar.jsx";
+import DashBoardMessages from "../../Components/Shop/DashBoardMessages.jsx";
 const ShopInboxPage = () => {
   return (
     <div>

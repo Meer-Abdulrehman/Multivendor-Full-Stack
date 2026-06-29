@@ -1,7 +1,7 @@
 import React from "react";
-import Header from "../components/Layout/Header";
-import Footer from "../components/Route/Footer";
-import UserOrderDetails from "../components/UserOrderDetails";
+import Header from "../Components/Layout/Header";
+import Footer from "../Components/Route/Footer";
+import UserOrderDetails from "../Components/UserOrderDetails";
 
 const OrderDetailPage = () => {
   return (

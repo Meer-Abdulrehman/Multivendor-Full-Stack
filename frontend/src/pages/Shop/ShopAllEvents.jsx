@@ -1,7 +1,7 @@
 import React from "react";
-import DashboardHeader from "../../components/Shop/Layout/DashboardHeader";
-import DashboardSidebar from "../../components/Shop/Layout/DashboardSidebar";
-import AllEvents from "../../components/Shop/AllEvents";
+import DashboardHeader from "../../Components/Shop/Layout/DashboardHeader";
+import DashboardSidebar from "../../Components/Shop/Layout/DashboardSidebar";
+import AllEvents from "../../Components/Shop/AllEvents";
 function ShopAllEvents() {
   return (
     <div>

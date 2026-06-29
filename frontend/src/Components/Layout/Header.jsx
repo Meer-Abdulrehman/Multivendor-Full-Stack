@@ -7,7 +7,7 @@ import { BiMenuAltLeft } from "react-icons/bi";
 import DropDown from "./DropDown";
 import Navbar from "./Navbar";
 import Cart from "../cart/Cart";
-import Wishlist from "../Wishlist/Wishlist";
+import Wishlist from "../wishlist/Wishlist";
 import { useSelector } from "react-redux";
 import { CgProfile } from "react-icons/cg";
 import { RxCross1 } from "react-icons/rx";

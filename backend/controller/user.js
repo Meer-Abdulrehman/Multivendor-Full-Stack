@@ -10,75 +10,101 @@ const sendMail = require("../utils/sendMail");
 const catchAsyncError = require("../middleware/catchAsyncError");
 const sendToken = require("../utils/jwtToken");
 const { isAuthenticated, isAdmin } = require("../middleware/auth");
-const cloudinary = require("../cloudinary");
+const uploadToCloudinary = require("../utils/uploadToCloudinary");
+const getDefaultAvatarUrl = require("../utils/defaultAvatar");
+
+const getFrontendUrl = () => process.env.FRONTEND_URL || "http://localhost:5173";
+
+const buildActivationEmail = (name, activationUrl) => ({
+  subject: "Activate Your Multivendor Account",
+  message: `Hello ${name},
+
+Please activate your account using the link below:
+${activationUrl}
+
+This link expires in 15 minutes.
+
+If you did not create this account, you can ignore this email.`,
+  html: `
+    <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111;">
+      <p>Hello ${name},</p>
+      <p>Please activate your account by clicking the button below:</p>
+      <p>
+        <a href="${activationUrl}" style="display:inline-block;padding:12px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:6px;">
+          Activate Account
+        </a>
+      </p>
+      <p>If the button does not work, copy and paste this link into your browser:</p>
+      <p style="word-break:break-all;">${activationUrl}</p>
+      <p>This link expires in 15 minutes.</p>
+    </div>
+  `,
+});
 
 //  !!!!!!!!!!Create User Route!!!!!!!!!!!!!
 router.post("/create-user", upload.single("file"), async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
+    const normalizedEmail = (email || "").trim().toLowerCase();
 
-    // check if user exists
-    const userEmail = await User.findOne({ email });
+    if (!name || !normalizedEmail || !password) {
+      return next(new ErrorHandler("Please provide name, email, and password", 400));
+    }
+
+    const userEmail = await User.findOne({ email: normalizedEmail });
     if (userEmail) return next(new ErrorHandler("User already exists", 400));
 
-    let avatarUrl = "";
+    let avatarUrl = getDefaultAvatarUrl(name);
+    let usedDefaultAvatar = !req.file;
 
-    // upload to Cloudinary if file exists
     if (req.file) {
       try {
-        const result = await cloudinary.uploader
-          .upload_stream({ folder: "user_avatars" }, (error, result) => {
-            if (error) throw error;
-            avatarUrl = result.secure_url;
-          })
-          .end(req.file.buffer);
-
-        // Actually, better way is to wrap upload_stream in a Promise:
-        avatarUrl = await new Promise((resolve, reject) => {
-          const stream = cloudinary.uploader.upload_stream(
-            { folder: "user_avatars" },
-            (error, result) => {
-              if (error) reject(error);
-              else resolve(result.secure_url);
-            }
-          );
-          stream.end(req.file.buffer);
-        });
+        const result = await uploadToCloudinary(
+          req.file.buffer,
+          { folder: "user_avatars" },
+          req.file.mimetype
+        );
+        avatarUrl = result.secure_url;
+        usedDefaultAvatar = false;
       } catch (cloudError) {
-        console.error("Cloudinary upload failed:", cloudError);
-        return next(new ErrorHandler("Avatar upload failed", 500));
+        usedDefaultAvatar = true;
       }
     }
 
     const user = {
       name,
-      email,
+      email: normalizedEmail,
       password,
-      avatar: avatarUrl, // Save Cloudinary URL
+      avatar: avatarUrl,
     };
 
-    // Create activation token
     const activationToken = createActivationToken(user);
-    console.log("Activation token (copy for Postman):", activationToken);
-    const activationUrl = `https://multi-vendor-frontend-indol.vercel.app/activation/${activationToken}`;
+    const activationUrl = `${getFrontendUrl()}/activation?token=${encodeURIComponent(activationToken)}`;
+    const emailContent = buildActivationEmail(user.name, activationUrl);
 
-    // Send activation email
     try {
       await sendMail({
         email: user.email,
-        subject: "Activate Your Account",
-        message: `Hello ${user.name},\n\nPlease click the link below to activate your account:\n${activationUrl}`,
-      });
-
-      return res.status(201).json({
-        success: true,
-        message: `Please check your email (${user.email}) to activate your account!`,
-        avatar: avatarUrl,
+        subject: emailContent.subject,
+        message: emailContent.message,
+        html: emailContent.html,
       });
     } catch (emailError) {
-      console.error("Email sending failed:", emailError);
-      return next(new ErrorHandler("Email sending failed", 500));
+      return next(
+        new ErrorHandler(
+          emailError.message || "Failed to send activation email",
+          500
+        )
+      );
     }
+
+    return res.status(201).json({
+      success: true,
+      message: usedDefaultAvatar
+        ? `Account created! Please check your email (${normalizedEmail}) to activate your account. A default avatar was used because image upload is currently unavailable.`
+        : `Please check your email (${normalizedEmail}) to activate your account!`,
+      avatar: avatarUrl,
+    });
   } catch (err) {
     return next(new ErrorHandler(err.message, 500));
   }
@@ -86,8 +112,12 @@ router.post("/create-user", upload.single("file"), async (req, res, next) => {
 
 //  Create Activation Token function
 const createActivationToken = (user) => {
+  if (!process.env.ACTIVATION_SECRET) {
+    throw new Error("ACTIVATION_SECRET is missing in .env");
+  }
+
   return jwt.sign(user, process.env.ACTIVATION_SECRET, {
-    expiresIn: "15m", // 15 minutes for testing
+    expiresIn: "15m",
   });
 };
 
@@ -95,33 +125,33 @@ const createActivationToken = (user) => {
 router.post(
   "/activation",
   catchAsyncError(async (req, res, next) => {
-    console.log("Received token:", req.body.activation_token);
     const { activation_token } = req.body;
+
+    if (!activation_token) {
+      return next(new ErrorHandler("Activation token is required", 400));
+    }
 
     let newUser;
     try {
       newUser = jwt.verify(activation_token, process.env.ACTIVATION_SECRET);
     } catch (err) {
-      console.error("JWT Verification Failed:", err);
       return next(new ErrorHandler("Activation token expired or invalid", 400));
     }
 
     const { name, email, password, avatar } = newUser;
-    console.log("Decoded User:", newUser); // <-- Confirm data here
 
-    let existingUser = await User.findOne({ email });
+    const existingUser = await User.findOne({ email });
     if (existingUser) {
-      console.log("User already exists in DB");
       return next(new ErrorHandler("User already exists", 400));
     }
 
     try {
       const user = await User.create({ name, email, avatar, password });
-      console.log("User created:", user);
       sendToken(user, 201, res);
     } catch (createErr) {
-      console.error("User creation error:", createErr);
-      return next(new ErrorHandler("Failed to create user", 500));
+      return next(
+        new ErrorHandler(createErr.message || "Failed to create user", 500)
+      );
     }
   })
 );
@@ -240,7 +270,7 @@ router.put(
 router.put(
   "/update-avatar",
   isAuthenticated,
-  upload.single("avatar"), // 👈 match frontend "avatar"
+  upload.single("avatar"),
   catchAsyncError(async (req, res, next) => {
     try {
       const user = await User.findById(req.user.id);
@@ -248,24 +278,20 @@ router.put(
 
       if (!req.file) return next(new ErrorHandler("No file uploaded", 400));
 
-      // upload buffer to cloudinary
-      const result = await cloudinary.uploader.upload_stream(
-        { folder: "users_avatars", width: 150, crop: "scale" },
-        async (error, result) => {
-          if (error) return next(new ErrorHandler(error.message, 500));
+      const result = await uploadToCloudinary(req.file.buffer, {
+        folder: "users_avatars",
+        width: 150,
+        crop: "scale",
+      }, req.file.mimetype);
 
-          user.avatar = result.secure_url;
-          await user.save();
+      user.avatar = result.secure_url;
+      await user.save();
 
-          res.status(200).json({ success: true, user });
-        }
-      );
-
-      // pipe the file buffer to cloudinary
-      result.end(req.file.buffer);
+      res.status(200).json({ success: true, user });
     } catch (error) {
-      console.error("Update avatar error:", error);
-      return next(new ErrorHandler(error.message, 500));
+      return next(
+        new ErrorHandler(error.message || "Avatar upload failed", 500)
+      );
     }
   })
 );

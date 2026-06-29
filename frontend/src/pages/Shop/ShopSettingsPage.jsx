@@ -1,7 +1,7 @@
 import React from "react";
-import DashboardHeader from "../../components/Shop/Layout/DashboardHeader";
-import ShopSettings from "../../components/Shop/ShopSettings";
-import DashboardSidebar from "../../components/Shop/Layout/DashboardSidebar";
+import DashboardHeader from "../../Components/Shop/Layout/DashboardHeader";
+import ShopSettings from "../../Components/Shop/ShopSettings";
+import DashboardSidebar from "../../Components/Shop/Layout/DashboardSidebar";
 
 const ShopSettingsPage = () => {
   return (

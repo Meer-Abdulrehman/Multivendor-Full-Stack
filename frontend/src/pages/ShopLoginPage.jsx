@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import ShopLogin from "../components/Shop/ShopLogin";
+import ShopLogin from "../Components/Shop/ShopLogin";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 function ShopLoginPage() {

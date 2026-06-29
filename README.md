@@ -134,15 +134,10 @@ The project follows a microservices architecture with three main components:
 
 ### ☁️ DevOps & Deployment
 ```
-🌐 FRONTEND DEPLOYMENT
-├── Vercel                         # Serverless deployment platform
-├── Static Site Generation         # Optimized build output
-└── CDN Distribution               # Global content delivery
-
-🚀 BACKEND DEPLOYMENT
-├── Cloud Platforms Ready          # Heroku, Railway, DigitalOcean
-├── Environment Variables          # Secure configuration management
-└── Process Management             # PM2 ready for production
+🌐 LOCAL DEVELOPMENT
+├── Frontend                      # Vite on http://localhost:5173
+├── Backend API                   # Express on http://localhost:8000
+└── Socket Server                 # Socket.IO on http://localhost:4000
 
 🗄️ DATABASE & STORAGE
 ├── MongoDB Atlas                  # Cloud-hosted MongoDB

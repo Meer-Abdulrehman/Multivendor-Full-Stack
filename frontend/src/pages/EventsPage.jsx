@@ -1,9 +1,9 @@
-import Header from "../components/Layout/Header";
-import EventCard from "../components/Events/EventCard";
+import Header from "../Components/Layout/Header";
+import EventCard from "../Components/Events/EventCard";
 import { useSelector } from "react-redux";
-import Loader from "../components/Layout/Loader";
+import Loader from "../Components/Layout/Loader";
 import { useEffect } from "react";
-import Footer from "../components/Route/Footer";
+import Footer from "../Components/Route/Footer";
 function EventsPage() {
   const { allEvents, isLoading } = useSelector((state) => state.events);
 

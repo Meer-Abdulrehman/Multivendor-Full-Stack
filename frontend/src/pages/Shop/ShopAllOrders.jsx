@@ -1,7 +1,7 @@
 import React from "react";
-import DashboardHeader from "../../components/Shop/Layout/DashboardHeader";
-import DashboardSidebar from "../../components/Shop/Layout/DashboardSidebar";
-import AllOrders from "../../components/Shop/AllOrders";
+import DashboardHeader from "../../Components/Shop/Layout/DashboardHeader";
+import DashboardSidebar from "../../Components/Shop/Layout/DashboardSidebar";
+import AllOrders from "../../Components/Shop/AllOrders";
 
 const ShopAllOrders = () => {
   return (

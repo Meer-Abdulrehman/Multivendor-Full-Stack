@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
-import Login from "../components/Login";
+import Login from "../Components/Login";
 import { Navigate, useNavigate } from "react-router-dom";
 
 const LoginPage = () => {

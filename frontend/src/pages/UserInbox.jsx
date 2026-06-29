@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import Header from "../components/Layout/Header";
+import Header from "../Components/Layout/Header";
 import { useSelector } from "react-redux";
 import socketIO from "socket.io-client";
-const ENDPOINT = "https://multivendor-ecommerce-tayyab.up.railway.app"; // Replace with your server URL
+const ENDPOINT = socketUrl;
 import { format } from "timeago.js";
-import { server } from "../server";
+import { server, socketUrl } from "../server";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { AiOutlineArrowRight, AiOutlineSend } from "react-icons/ai";

@@ -1,6 +1,6 @@
 import React from "react";
-import ShopInfo from "../../components/Shop/ShopInfo";
-import ShopProfileData from "../../components/Shop/ShopProfileData";
+import ShopInfo from "../../Components/Shop/ShopInfo";
+import ShopProfileData from "../../Components/Shop/ShopProfileData";
 import styles from "../../styles/styles";
 
 function ShopPreviewPage() {

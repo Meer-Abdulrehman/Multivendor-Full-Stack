@@ -1,7 +1,7 @@
 import React from "react";
-import Header from "../components/Layout/Header";
-import Footer from "../components/Route/Footer";
-import TrackOrder from "../components/Profile/TrackOrder";
+import Header from "../Components/Layout/Header";
+import Footer from "../Components/Route/Footer";
+import TrackOrder from "../Components/Profile/TrackOrder";
 
 function TrackOrderPage() {
   return (

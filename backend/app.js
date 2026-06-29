@@ -1,3 +1,5 @@
+require("./config/loadEnv");
+
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const bodyParser = require("body-parser");
@@ -5,7 +7,7 @@ const ErrorHandler = require("./middleware/error");
 const cors = require("cors");
 const path = require("path");
 const app = express();
-const dotenv = require("dotenv");
+const frontendOrigin = process.env.FRONTEND_URL || "http://localhost:5173";
 // Middleware
 
 app.use(express.json({ limit: "50mb" }));
@@ -15,10 +17,7 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: [
-      "https://multi-vendor-frontend-indol.vercel.app",
-      "http://localhost:5173",
-    ],
+    origin: [frontendOrigin],
     credentials: true,
   })
 );
@@ -26,22 +25,31 @@ app.use(
 // Serve static files from /uploads via /uploads path
 app.use("/uploads", express.static("uploads"));
 
+// Root routes to prevent default Express "Cannot GET" errors in browser
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Multivendor MERN Backend API is running successfully 🚀",
+  });
+});
+
+app.get("/api/v2", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Welcome to the Multivendor MERN API (v2) 🚀",
+  });
+});
+
 //for deployment
 app.get("/test", (req, res) => {
   res.send("Backend is running 🚀");
 });
-if (process.env.NODE_ENV !== "PRODUCTION") {
-  dotenv.config();
-} //if (process.env.NODE_ENV !== "PRODUCTION") {
-//require("dotenv").config({ path: "config/.env" })
-//}
-
 //Import Routes
 const user = require("./controller/user");
 const shop = require("./controller/shop");
 const product = require("./controller/product");
 const event = require("./controller/event");
-const coupon = require("./controller/couponCode");
+const coupon = require("./controller/couponcode");
 const payment = require("./controller/payment");
 const order = require("./controller/order");
 const conversation = require("./controller/conversation");

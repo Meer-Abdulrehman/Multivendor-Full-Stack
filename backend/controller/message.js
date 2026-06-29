@@ -4,7 +4,7 @@ const catchAsyncError = require("../middleware/catchAsyncError");
 const express = require("express");
 const router = express.Router();
 const upload = require("../multer");
-const cloudinary = require("cloudinary").v2;
+const cloudinary = require("../cloudinary");
 
 //  Create new message
 router.post(

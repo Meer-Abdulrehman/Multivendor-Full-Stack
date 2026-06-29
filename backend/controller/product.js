@@ -8,7 +8,7 @@ const catchAsyncError = require("../middleware/catchAsyncError");
 const ErrorHandler = require("../utils/ErrorHandler");
 const fs = require("fs");
 const { isAuthenticated, isAdmin } = require("../middleware/auth");
-const cloudinary = require("../cloudinary");
+const uploadToCloudinary = require("../utils/uploadToCloudinary");
 
 // create product
 
@@ -25,25 +25,26 @@ router.post(
       if (!files || files.length === 0)
         return next(new ErrorHandler("Please upload at least one image", 400));
 
-      // Helper function to upload a single file to Cloudinary
-      const uploadToCloudinary = (fileBuffer) => {
-        return new Promise((resolve, reject) => {
-          const stream = cloudinary.uploader.upload_stream(
-            { folder: "product_images" },
-            (error, result) => {
-              if (error) reject(error);
-              else resolve(result.secure_url);
-            }
-          );
-          stream.end(fileBuffer);
-        });
-      };
-
       // Upload all images
       const imageUrls = [];
       for (const file of files) {
-        const url = await uploadToCloudinary(file.buffer);
-        imageUrls.push(url);
+        try {
+          const result = await uploadToCloudinary(
+            file.buffer,
+            { folder: "product_images" },
+            file.mimetype
+          );
+          imageUrls.push(result.secure_url);
+        } catch (uploadError) {
+          return next(
+            new ErrorHandler(
+              uploadError.message || "Product image upload failed",
+              uploadError.http_code === 401 || uploadError.http_code === 403
+                ? 401
+                : 500
+            )
+          );
+        }
       }
 
       // Prepare product data

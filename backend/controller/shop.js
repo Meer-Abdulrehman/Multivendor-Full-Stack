@@ -9,9 +9,24 @@ const sendShopToken = require("../utils/shopToken");
 const ErrorHandler = require("../utils/ErrorHandler");
 const upload = require("../multer");
 const catchAsyncError = require("../middleware/catchAsyncError");
+const uploadToCloudinary = require("../utils/uploadToCloudinary");
+const getDefaultAvatarUrl = require("../utils/defaultAvatar");
 const cloudinary = require("../cloudinary");
 
 const router = express.Router();
+
+const getFrontendUrl = () => process.env.FRONTEND_URL || "http://localhost:5173";
+
+const buildShopActivationEmail = (name, activationUrl) => ({
+  subject: "Activate Your Shop",
+  message: `Hello ${name},\n\nPlease click the link below to activate your shop:\n${activationUrl}\n\nThis link expires in 15 minutes.`,
+  html: `
+    <p>Hello ${name},</p>
+    <p>Please click the link below to activate your shop:</p>
+    <p><a href="${activationUrl}">${activationUrl}</a></p>
+    <p>This link expires in 15 minutes.</p>
+  `,
+});
 
 // ===== Create Shop =====
 
@@ -24,24 +39,20 @@ router.post("/create-shop", upload.single("file"), async (req, res, next) => {
     if (existingSeller)
       return next(new ErrorHandler("User already exists", 400));
 
-    let avatarUrl = "";
+    let avatarUrl = getDefaultAvatarUrl(req.body.name);
+    let usedDefaultAvatar = !req.file;
 
-    // Upload to Cloudinary if file exists
     if (req.file) {
       try {
-        avatarUrl = await new Promise((resolve, reject) => {
-          const stream = cloudinary.uploader.upload_stream(
-            { folder: "shop_avatars" },
-            (error, result) => {
-              if (error) reject(error);
-              else resolve(result.secure_url);
-            }
-          );
-          stream.end(req.file.buffer);
-        });
+        const result = await uploadToCloudinary(
+          req.file.buffer,
+          { folder: "shop_avatars" },
+          req.file.mimetype
+        );
+        avatarUrl = result.secure_url;
+        usedDefaultAvatar = false;
       } catch (cloudError) {
-        console.error("Cloudinary upload failed:", cloudError);
-        return next(new ErrorHandler("Avatar upload failed", 500));
+        usedDefaultAvatar = true;
       }
     }
 
@@ -56,23 +67,35 @@ router.post("/create-shop", upload.single("file"), async (req, res, next) => {
     };
     // Create activation token
     const activationToken = createActivationToken(sellerData);
+    const activationUrl = `${getFrontendUrl()}/seller/activation/${activationToken}`;
+    const emailContent = buildShopActivationEmail(
+      sellerData.name,
+      activationUrl
+    );
 
-    // Activation URL (token passed as path param)
-    const activationUrl = `https://multi-vendor-frontend-indol.vercel.app/seller/activation/${activationToken}`;
-
-    // Send activation email
-    await sendMail({
-      email: sellerData.email,
-      subject: "Activate Your Shop",
-      message: `Hello ${sellerData.name},\n\nPlease click the link below to activate your shop:\n${activationUrl}`,
-    });
+    try {
+      await sendMail({
+        email: sellerData.email,
+        subject: emailContent.subject,
+        message: emailContent.message,
+        html: emailContent.html,
+      });
+    } catch (emailError) {
+      return next(
+        new ErrorHandler(
+          emailError.message || "Failed to send activation email",
+          500
+        )
+      );
+    }
 
     res.status(201).json({
       success: true,
-      message: `Please check your email (${sellerData.email}) to activate your shop!`,
+      message: usedDefaultAvatar
+        ? `Please check your email (${sellerData.email}) to activate your shop! A default avatar was used because image upload is currently unavailable.`
+        : `Please check your email (${sellerData.email}) to activate your shop!`,
     });
   } catch (error) {
-    console.error("Create shop error:", error);
     return next(
       new ErrorHandler(error.message || "Internal Server Error", 500)
     );
@@ -238,18 +261,12 @@ router.put(
         }
 
         // upload new avatar to Cloudinary
-        const result = await new Promise((resolve, reject) => {
-          const stream = cloudinary.uploader.upload_stream(
-            { folder: "shop_avatars" },
-            (error, result) => {
-              if (error) reject(error);
-              else resolve(result);
-            }
-          );
-          stream.end(req.file.buffer);
-        });
+        const result = await uploadToCloudinary(
+          req.file.buffer,
+          { folder: "shop_avatars" },
+          req.file.mimetype
+        );
 
-        // save new Cloudinary details
         shop.avatar = result.secure_url;
 
         await shop.save();

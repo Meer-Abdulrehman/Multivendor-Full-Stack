@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import Footer from "../components/Route/Footer";
-import Header from "../components/Layout/Header";
+import Footer from "../Components/Route/Footer";
+import Header from "../Components/Layout/Header";
 import { useParams, useSearchParams } from "react-router-dom";
-import ProductDetails from "../components/Products/ProductDetails";
-import SuggestedProduct from "../components/Products/SuggestedProduct";
+import ProductDetails from "../Components/Products/ProductDetails";
+import SuggestedProduct from "../Components/Products/SuggestedProduct";
 import { useSelector } from "react-redux";
 function ProductDetailsPage() {
   const { id } = useParams();

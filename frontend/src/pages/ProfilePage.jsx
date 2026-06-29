@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import Header from "../components/Layout/Header";
+import Header from "../Components/Layout/Header";
 import styles from "../styles/styles";
-import ProfileSidebar from "../components/Profile/ProfileSidebar";
-import ProfileContent from "../components/Profile/ProfileContent";
+import ProfileSidebar from "../Components/Profile/ProfileSidebar";
+import ProfileContent from "../Components/Profile/ProfileContent";
 
 function ProfilePage() {
   const [active, setActive] = useState(1);

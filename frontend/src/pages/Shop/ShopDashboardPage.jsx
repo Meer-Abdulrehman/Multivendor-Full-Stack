@@ -1,7 +1,7 @@
 import React from "react";
-import DashboardHeader from "../../components/Shop/Layout/DashboardHeader";
-import DashboardSidebar from "../../components/Shop/Layout/DashboardSidebar";
-import DashBoardHero from "../../components/Shop/DashBoardHero";
+import DashboardHeader from "../../Components/Shop/Layout/DashboardHeader";
+import DashboardSidebar from "../../Components/Shop/Layout/DashboardSidebar";
+import DashBoardHero from "../../Components/Shop/DashBoardHero";
 function ShopDashboardPage() {
   return (
     <div>

@@ -1,7 +1,7 @@
 import "./App.css";
 import {
   LoginPage,
-  SignupPage,
+  SignUpPage,
   ActivationPage,
   HomePage,
   ProductsPage,
@@ -103,7 +103,8 @@ const App = () => {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/signup" element={<SignUpPage />} />
+        <Route path="/activation" element={<ActivationPage />} />
         <Route
           path="/activation/:activation_token"
           element={<ActivationPage />}

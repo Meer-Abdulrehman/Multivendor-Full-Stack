@@ -1,7 +1,7 @@
 import React from "react";
-import AdminHeader from "../components/Layout/AdminHeader";
-import AdminSidebar from "../components/Admin/Layout/AdminSidebar";
-import AllWithdraw from "../components/Admin/AllWithdraw";
+import AdminHeader from "../Components/Layout/AdminHeader";
+import AdminSidebar from "../Components/Admin/Layout/AdminSidebar";
+import AllWithdraw from "../Components/Admin/AllWithdraw";
 const AdminDashboardWithdrawPage = () => {
   return (
     <div>

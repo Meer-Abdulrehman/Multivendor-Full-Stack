@@ -1,6 +1,6 @@
 import React from "react";
-import Header from "../components/Layout/Header";
-import Footer from "../components/Route/Footer";
+import Header from "../Components/Layout/Header";
+import Footer from "../Components/Route/Footer";
 import Lottie from "react-lottie";
 import animationData from "../assets/Animation/payment-success.json";
 

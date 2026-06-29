@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import ShopCreate from "../components/Shop/ShopCreate";
+import ShopCreate from "../Components/Shop/ShopCreate";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 

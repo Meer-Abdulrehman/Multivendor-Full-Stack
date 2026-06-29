@@ -1,7 +1,7 @@
 import React from "react";
-import AdminHeader from "../components/Layout/AdminHeader.jsx";
-import AdminSidebar from "../components/Admin/Layout/AdminSidebar.jsx";
-import AdminDashBoardMain from "../components/Admin/Layout/AdminDashBoardMain.jsx";
+import AdminHeader from "../Components/Layout/AdminHeader.jsx";
+import AdminSidebar from "../Components/Admin/Layout/AdminSidebar.jsx";
+import AdminDashBoardMain from "../Components/Admin/Layout/AdminDashBoardMain.jsx";
 
 const AdminDashboardPage = () => {
   return (
