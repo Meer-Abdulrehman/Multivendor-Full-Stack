@@ -10,8 +10,9 @@ process.on("uncaughtException", (error) => {
 dbConnection();
 
 const PORT = process.env.PORT || 8000;
-const server = app.listen(PORT, () => {
-  console.log(`Server is running on the Port http://localhost:${PORT}`);
+
+const server = app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server is running on port ${PORT}`);
 });
 
 process.on("unhandledRejection", (error) => {
