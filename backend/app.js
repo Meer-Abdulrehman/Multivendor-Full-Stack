@@ -17,7 +17,7 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: [frontendOrigin],
+    origin: frontendOrigin,
     credentials: true,
   })
 );

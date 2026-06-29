@@ -11,7 +11,7 @@ services:
       - ./backend/.env
     environment:
       NODE_ENV: production
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
+      FRONTEND_URL: http://13.53.155.41
     networks:
       - multivendor-network
 
@@ -26,7 +26,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 4000
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
+      FRONTEND_URL: http://13.53.155.41
     networks:
       - multivendor-network
 
@@ -35,9 +35,9 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api/v2}
-        VITE_BACKEND_URL: ${VITE_BACKEND_URL:-http://localhost:8000}
-        VITE_SOCKET_URL: ${VITE_SOCKET_URL:-http://localhost:4000}
+        VITE_API_URL: http://13.53.155.41:8000/api/v2
+        VITE_BACKEND_URL: http://13.53.155.41:8000
+        VITE_SOCKET_URL: http://13.53.155.41:4000
     container_name: multivendor-frontend
     restart: unless-stopped
     ports:
